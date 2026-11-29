@@ -2,6 +2,8 @@
 import os, sys
 os.environ.setdefault("SHOPFLOW_DB", "data/shopflow.db")
 sys.path.insert(0, ".")
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 from dotenv import load_dotenv
 load_dotenv()

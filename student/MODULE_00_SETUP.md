@@ -50,17 +50,29 @@ You should see `data/shopflow.db` appear (~800 customers, 4 000 orders).
 If anything failed, fix it now — Module 01 builds on top of this.
 
 ## To check the rows 
-import sqlite3, pathlib, sys
+import pathlib
+import sqlite3
+import sys
 
 db = pathlib.Path("data/shopflow.db")
+
 if not db.exists():
     sys.exit("data/shopflow.db not found - run: python data/build_shopflow.py")
 
-con = sqlite3.connect(db)
-for t in ["customers", "products", "orders", "order_items",
-          "returns", "support_tickets", "web_sessions"]:
-    n = con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
-    print(f"{t:<18} {n:>6}")
+with sqlite3.connect(db) as con:
+    for table in [
+        "customers",
+        "products",
+        "orders",
+        "order_items",
+        "returns",
+        "support_tickets",
+        "web_sessions",
+    ]:
+        count = con.execute(
+            f"SELECT COUNT(*) FROM {table}"
+        ).fetchone()[0]
+        print(f"{table:<18} {count:>6}")
 
 ## To run streamlit app
 streamlit run student/app/streamlit_app.py
